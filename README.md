@@ -28,7 +28,7 @@
 
 ## 📁 Структура
 
-mailing_service/
+📦 mailing_service/
 │
 ├── 📄 manage.py
 ├── 📄 requirements.txt
@@ -36,81 +36,80 @@ mailing_service/
 ├── 📄 .env.example
 ├── 📄 README.md
 │
-├── 📂 config/                             
+├── 📂 config/
 │   ├── 📄 __init__.py
 │   ├── 📄 asgi.py
 │   ├── 📄 settings.py
 │   ├── 📄 urls.py
 │   └── 📄 wsgi.py
 │
-├── 📂 mailing/                             
+├── 📂 mailing/
 │   ├── 📄 __init__.py
-│   ├── 📄 admin.py                         
-│   ├── 📄 apps.py                         
-│   ├── 📄 models.py                       
-│   ├── 📄 views.py                         
-│   ├── 📄 urls.py                          
-│   ├── 📄 forms.py                         
-│   ├── 📄 services.py                      
-│   ├── 📄 tests.py                        
+│   ├── 📄 admin.py
+│   ├── 📄 apps.py
+│   ├── 📄 models.py
+│   ├── 📄 views.py
+│   ├── 📄 urls.py
+│   ├── 📄 forms.py
+│   ├── 📄 services.py
+│   ├── 📄 tests.py
 │   │
-│   ├── 📂 fixtures/                        
+│   ├── 📂 fixtures/
 │   │   ├── 📄 clients.json
 │   │   ├── 📄 messages.json
 │   │   ├── 📄 mailings.json
-│   │   └── 📄 groups.json
+│   │   ├── 📄 groups.json
+│   │   └── 📄 all_data.json
 │   │
-│   ├── 📂 management/                     
+│   ├── 📂 management/
 │   │   └── 📂 commands/
 │   │       ├── 📄 __init__.py
-│   │       ├── 📄 create_groups.py         
-│   │       ├── 📄 load_test_data.py        
-│   │       ├── 📄 test_redis.py           
-│   │       └── 📄 create_test_data.py
-│   └── 📂 templates/                      
-│       └── 📂 mailing/
-│           ├── 📄 base.html               
-│           ├── 📄 dashboard.html           
-│           │
-│           ├── 📄 client_list.html        
-│           ├── 📄 client_form.html         
-│           ├── 📄 client_confirm_delete.html
-│           │
-│           ├── 📄 message_list.html       
-│           ├── 📄 message_form.html        
-│           ├── 📄 message_confirm_delete.html
-│           │
-│           ├── 📄 mailing_list.html        
-│           ├── 📄 mailing_form.html     
-│           ├── 📄 mailing_detail.html     
-│           ├── 📄 mailing_confirm_delete.html 
-│           ├── 📄 mailing_send.html        
-│           │
-│           └── 📂 includes/               
-│               ├── 📄 header.html         
-│               └── 📄 footer.html          
-│
-├── 📂 users/                              
-│   ├── 📄 __init__.py
-│   ├── 📄 admin.py                         
-│   ├── 📄 apps.py                          
-│   ├── 📄 models.py                       
-│   ├── 📄 views.py                         
-│   ├── 📄 urls.py                         
-│   ├── 📄 forms.py                         
-│   ├── 📄 tests.py                         
+│   │       ├── 📄 create_groups.py
+│   │       ├── 📄 load_test_data.py
+│   │       ├── 📄 create_test_data.py
+│   │       └── 📄 test_redis.py
 │   │
-│   └── 📂 templates/                       
-│       └── 📂 users/
-│           ├── 📄 register.html           
-│           ├── 📄 login.html               
-│           ├── 📄 profile.html             
-│           ├── 📄 password_reset.html     
-│           └── 📄 password_reset_confirm.html 
+│   └── 📂 templates/
+│       └── 📂 mailing/
+│           ├── 📄 base.html
+│           ├── 📄 dashboard.html
+│           ├── 📄 client_list.html
+│           ├── 📄 client_form.html
+│           ├── 📄 client_confirm_delete.html
+│           ├── 📄 message_list.html
+│           ├── 📄 message_form.html
+│           ├── 📄 message_confirm_delete.html
+│           ├── 📄 mailing_list.html
+│           ├── 📄 mailing_form.html
+│           ├── 📄 mailing_detail.html
+│           ├── 📄 mailing_confirm_delete.html
+│           ├── 📄 mailing_send.html
+│           │
+│           └── 📂 includes/
+│               ├── 📄 header.html
+│               └── 📄 footer.html
 │
-└── 📂 venv/                                
-    ├── 📂 Scripts/                         
-    └── 📂 Lib/                            
+├── 📂 users/
+│   ├── 📄 __init__.py
+│   ├── 📄 admin.py
+│   ├── 📄 apps.py
+│   ├── 📄 models.py
+│   ├── 📄 views.py
+│   ├── 📄 urls.py
+│   ├── 📄 forms.py
+│   ├── 📄 tests.py
+│   │
+│   └── 📂 templates/
+│       └── 📂 users/
+│           ├── 📄 register.html
+│           ├── 📄 login.html
+│           ├── 📄 profile.html
+│           ├── 📄 password_reset.html
+│           └── 📄 password_reset_confirm.html
+│
+└── 📂 venv/
+    ├── 📂 Scripts/
+    └── 📂 Lib/                           
 
 
 ## 📦 Установка
