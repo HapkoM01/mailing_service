@@ -30,11 +30,11 @@
 
 📦 mailing_service/
 │
+├── 📄 README.md
 ├── 📄 manage.py
 ├── 📄 requirements.txt
 ├── 📄 .gitignore
 ├── 📄 .env.example
-├── 📄 README.md
 │
 ├── 📂 config/
 │   ├── 📄 __init__.py
@@ -109,8 +109,7 @@
 │
 └── 📂 venv/
     ├── 📂 Scripts/
-    └── 📂 Lib/                         
-
+    └── 📂 Lib/
 
 ## 📦 Установка
 
