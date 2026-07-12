@@ -1,0 +1,43 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Запуск рассылки #{{ mailing.id }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">🚀 Запуск рассылки</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <strong>Рассылка:</strong> {{ mailing.message.subject }}<br>
+                    <strong>Получателей:</strong> {{ mailing.recipients.count }}<br>
+                    <strong>Статус:</strong> {{ mailing.get_status_display }}
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <div class="form-check">
+                                {{ field }}
+                                <label class="form-check-label" for="{{ field.id_for_label }}">
+                                    {{ field.label }}
+                                </label>
+                            </div>
+                            {% if field.errors %}
+                                <div class="text-danger small">{{ field.errors|join:", " }}</div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{% url 'mailing:mailing_detail' mailing.id %}" class="btn btn-outline-secondary">← Отмена</a>
+                        <button type="submit" class="btn btn-success">🚀 Запустить рассылку</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+[
+{
+  "model": "mailing.message",
+  "pk": 1,
+  "fields": {
+    "subject": "Проверка",
+    "body": "Работает?",
+    "owner": 4,
+    "created_at": "2026-07-12T04:37:13.611Z",
+    "updated_at": "2026-07-12T04:37:13.611Z"
+  }
+},
+{
+  "model": "mailing.message",
+  "pk": 2,
+  "fields": {
+    "subject": "Приветствие от Mailing Service",
+    "body": "Здравствуйте!\r\n\r\nЭто тестовое письмо из сервиса рассылок Mailing Service.\r\n\r\nС уважением,\r\nКоманда Mailing Service",
+    "owner": 4,
+    "created_at": "2026-07-12T04:42:30.184Z",
+    "updated_at": "2026-07-12T04:42:30.184Z"
+  }
+}
+]
