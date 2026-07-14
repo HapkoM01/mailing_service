@@ -115,7 +115,7 @@ CACHES = {
             'MAX_CONNECTIONS': 100,
         },
         'KEY_PREFIX': 'mailing_service',
-        'TIMEOUT': 300,
+        'TIMEOUT': 10,
     }
 }
 
@@ -125,7 +125,7 @@ SESSION_CACHE_ALIAS = 'default'
 
 # Кеширование всего сайта
 CACHE_MIDDLEWARE_ALIAS = 'default'
-CACHE_MIDDLEWARE_SECONDS = 300  # 5 минут
+CACHE_MIDDLEWARE_SECONDS = 10
 CACHE_MIDDLEWARE_KEY_PREFIX = 'mailing_service'
 
 # ============ ВАЛИДАЦИЯ ПАРОЛЕЙ ============
