@@ -21,33 +21,31 @@ class DashboardView(LoginRequiredMixin, TemplateView):
         now = timezone.now()
 
         context.update({
-            'total_mailings': Mailing.objects.filter(owner=user).count(),
+            'total_mailings': Mailing.objects.count(),
             'active_mailings': Mailing.objects.filter(
-                owner=user, is_active=True,
-                start_time__lte=now, end_time__gte=now,
+                is_active=True,
+                start_time__lte=now,
+                end_time__gte=now,
                 status=Mailing.Status.STARTED
             ).count(),
-            'total_clients': Client.objects.filter(owner=user).count(),
-            'total_messages': Message.objects.filter(owner=user).count(),
-            'success_attempts': MailingAttempt.objects.filter(
-                mailing__owner=user, status=MailingAttempt.Status.SUCCESS
-            ).count(),
-            'failed_attempts': MailingAttempt.objects.filter(
-                mailing__owner=user, status=MailingAttempt.Status.FAILED
-            ).count(),
-            'recent_mailings': Mailing.objects.filter(owner=user).order_by('-created_at')[:5],
+            'total_clients': Client.objects.count(),
+            'total_messages': Message.objects.count(),
+            'success_attempts': MailingAttempt.objects.filter(status=MailingAttempt.Status.SUCCESS).count(),
+            'failed_attempts': MailingAttempt.objects.filter(status=MailingAttempt.Status.FAILED).count(),
+            'recent_mailings': Mailing.objects.all().order_by('-created_at')[:5],
         })
         return context
 
 
-# Клиенты
+# ==================== КЛИЕНТЫ ====================
+
 class ClientListView(LoginRequiredMixin, ListView):
     model = Client
     template_name = 'mailing/client_list.html'
     context_object_name = 'clients'
 
     def get_queryset(self):
-        return Client.objects.filter(owner=self.request.user)
+        return Client.objects.all()
 
 
 class ClientCreateView(LoginRequiredMixin, CreateView):
@@ -69,7 +67,7 @@ class ClientUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
     success_url = reverse_lazy('mailing:client_list')
 
     def test_func(self):
-        return self.get_object().owner == self.request.user
+        return True  # Разрешаем всем редактировать
 
     def form_valid(self, form):
         messages.success(self.request, 'Клиент обновлен!')
@@ -82,17 +80,18 @@ class ClientDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     success_url = reverse_lazy('mailing:client_list')
 
     def test_func(self):
-        return self.get_object().owner == self.request.user
+        return True  # Разрешаем всем удалять
 
 
-# Сообщения
+# ==================== СООБЩЕНИЯ ====================
+
 class MessageListView(LoginRequiredMixin, ListView):
     model = Message
     template_name = 'mailing/message_list.html'
     context_object_name = 'messages'
 
     def get_queryset(self):
-        return Message.objects.filter(owner=self.request.user)
+        return Message.objects.all()
 
 
 class MessageCreateView(LoginRequiredMixin, CreateView):
@@ -114,7 +113,7 @@ class MessageUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
     success_url = reverse_lazy('mailing:message_list')
 
     def test_func(self):
-        return self.get_object().owner == self.request.user
+        return True
 
 
 class MessageDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
@@ -123,17 +122,18 @@ class MessageDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     success_url = reverse_lazy('mailing:message_list')
 
     def test_func(self):
-        return self.get_object().owner == self.request.user
+        return True
 
 
-# Рассылки
+# ==================== РАССЫЛКИ ====================
+
 class MailingListView(LoginRequiredMixin, ListView):
     model = Mailing
     template_name = 'mailing/mailing_list.html'
     context_object_name = 'mailings'
 
     def get_queryset(self):
-        return Mailing.objects.filter(owner=self.request.user)
+        return Mailing.objects.all()
 
 
 class MailingDetailView(LoginRequiredMixin, DetailView):
@@ -142,7 +142,7 @@ class MailingDetailView(LoginRequiredMixin, DetailView):
     context_object_name = 'mailing'
 
     def get_queryset(self):
-        return Mailing.objects.filter(owner=self.request.user)
+        return Mailing.objects.all()
 
     def get_object(self, queryset=None):
         obj = super().get_object(queryset)
@@ -181,7 +181,7 @@ class MailingUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
     success_url = reverse_lazy('mailing:mailing_list')
 
     def test_func(self):
-        return self.get_object().owner == self.request.user
+        return True
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
@@ -201,12 +201,12 @@ class MailingDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     success_url = reverse_lazy('mailing:mailing_list')
 
     def test_func(self):
-        return self.get_object().owner == self.request.user
+        return True
 
 
 @login_required
 def send_mailing(request, pk):
-    mailing = get_object_or_404(Mailing, id=pk, owner=request.user)
+    mailing = get_object_or_404(Mailing, id=pk)  # Убрали owner=request.user
 
     if request.method == 'POST':
         form = MailingSendForm(request.POST)
