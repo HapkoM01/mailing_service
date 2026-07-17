@@ -138,9 +138,34 @@ python manage.py createsuperuser
 # 6. Создание групп
 python manage.py create_groups
 
-# 7. Запуск
+# 7. Инициализируйте БД с тестовыми данными
+python manage.py init_db
+
+# 8. Запуск
 python manage.py runserver
 ```
+##  Вход в систему
+
+📧 Email: admin@example.com
+
+🔑 Пароль: admin123
+
+###  Что уже создано
+После запуска init_db в системе будут:
+
+👤 Суперпользователь (admin@example.com)
+
+📧 3 клиента (client1@example.com, client2@example.com, client3@example.com)
+
+📝 3 сообщения
+
+📨 3 рассылки (активная, будущая, завершенная)
+
+📊 2 попытки отправки
+
+## Redis (опционально)
+Если Redis не установлен — приложение работает с локальным кешом.
+Никаких дополнительных действий не требуется.
 
 
 ## 👨‍💻 Код написал:
