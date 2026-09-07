@@ -86,6 +86,8 @@ class ClientCreateView(LoginRequiredMixin, CreateView):
     def form_valid(self, form):
         form.instance.owner = self.request.user
         messages.success(self.request, '✅ Клиент добавлен!')
+        # Очищаем кеш дашборда, чтобы статистика обновилась
+        cache.delete(f'dashboard_stats_{self.request.user.id}')
         return super().form_valid(form)
 
 
@@ -104,6 +106,7 @@ class ClientUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
 
     def form_valid(self, form):
         messages.success(self.request, '✅ Клиент обновлен!')
+        cache.delete(f'dashboard_stats_{self.request.user.id}')
         return super().form_valid(form)
 
 
@@ -121,6 +124,7 @@ class ClientDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
 
     def delete(self, request, *args, **kwargs):
         messages.success(self.request, '✅ Клиент удален!')
+        cache.delete(f'dashboard_stats_{request.user.id}')
         return super().delete(request, *args, **kwargs)
 
 
@@ -149,6 +153,7 @@ class MessageCreateView(LoginRequiredMixin, CreateView):
     def form_valid(self, form):
         form.instance.owner = self.request.user
         messages.success(self.request, '✅ Сообщение создано!')
+        cache.delete(f'dashboard_stats_{self.request.user.id}')
         return super().form_valid(form)
 
 
@@ -166,6 +171,7 @@ class MessageUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
 
     def form_valid(self, form):
         messages.success(self.request, '✅ Сообщение обновлено!')
+        cache.delete(f'dashboard_stats_{self.request.user.id}')
         return super().form_valid(form)
 
 
@@ -182,6 +188,7 @@ class MessageDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
 
     def delete(self, request, *args, **kwargs):
         messages.success(self.request, '✅ Сообщение удалено!')
+        cache.delete(f'dashboard_stats_{request.user.id}')
         return super().delete(request, *args, **kwargs)
 
 

@@ -1,35 +1,5 @@
-# Создаем .gitignore
-echo "# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-
-# Virtual Environment
-venv/
-.venv/
-env/
-ENV/
-
-# Django
-*.log
-db.sqlite3
-*.sqlite3
-
-# IDE
-.idea/
-.vscode/
-*.swp
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Environment
-.env
-.env.local
-
-# Media
-media/
-static/" > .gitignore
+# Default ignored files
+/shelf/
+/workspace.xml
+# Editor-based HTTP Client requests
+/httpRequests/

@@ -21,7 +21,6 @@ class Client(models.Model):
         verbose_name = 'Получатель'
         verbose_name_plural = 'Получатели'
         ordering = ['-created_at']
-        unique_together = ['email', 'owner']
 
     def __str__(self):
         return f"{self.full_name} ({self.email})"
