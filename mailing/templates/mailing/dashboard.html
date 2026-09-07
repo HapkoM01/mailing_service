@@ -1,0 +1,89 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="display-4 mb-4">📊 Панель управления</h1>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="card stats-card bg-gradient-primary text-white">
+            <div class="card-body text-center">
+                <h2>{{ total_mailings }}</h2>
+                <p class="mb-0">Всего рассылок</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stats-card bg-gradient-success text-white">
+            <div class="card-body text-center">
+                <h2>{{ active_mailings }}</h2>
+                <p class="mb-0">Активных рассылок</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stats-card bg-gradient-info text-white">
+            <div class="card-body text-center">
+                <h2>{{ total_clients }}</h2>
+                <p class="mb-0">Всего клиентов</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stats-card bg-gradient-danger text-white">
+            <div class="card-body text-center">
+                <h2>{{ total_messages }}</h2>
+                <p class="mb-0">Всего сообщений</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header">
+                <h5 class="mb-0">📊 Статистика отправок</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-6">
+                        <h3 class="text-success">✅ {{ success_attempts }}</h3>
+                        <small class="text-muted">Успешных</small>
+                    </div>
+                    <div class="col-6">
+                        <h3 class="text-danger">❌ {{ failed_attempts }}</h3>
+                        <small class="text-muted">Неуспешных</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header">
+                <h5 class="mb-0">📨 Последние рассылки</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    {% for mailing in recent_mailings %}
+                        <li class="border-bottom py-2">
+                            <a href="{% url 'mailing:mailing_detail' mailing.id %}">
+                                {{ mailing.message.subject|truncatechars:50 }}
+                            </a>
+                            <span class="badge bg-secondary float-end">{{ mailing.get_status_display }}</span>
+                        </li>
+                    {% empty %}
+                        <li class="text-muted">Нет рассылок</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
